@@ -1,10 +1,10 @@
-# IntelliWallet 🪙💼
+# IntelliWallet
 
 Aplicação web de carteira inteligente e controle financeiro, desenvolvida para a disciplina de **Programação Web 2 (PWEB2)** no **Instituto Federal da Paraíba (IFPB)**.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 - **Linguagem:** Java 17
 - **Framework:** Spring Boot 4.x
@@ -19,7 +19,7 @@ Aplicação web de carteira inteligente e controle financeiro, desenvolvida para
 
 ---
 
-## 🚀 Como Executar o Projeto
+## Como Executar o Projeto
 
 ### Pré-requisitos
 - **Java JDK 17** instalado
@@ -35,9 +35,10 @@ Aplicação web de carteira inteligente e controle financeiro, desenvolvida para
    ```
 
 2. **Inicializar o banco de dados (PostgreSQL):**
-   > *Nota:* O projeto conta com o módulo `spring-boot-docker-compose`, que pode inicializar o serviço automaticamente ao rodar a aplicação. Caso queira iniciar manualmente via terminal:
+   O ambiente local usa PostgreSQL 17. As configurações padrão de desenvolvimento são banco e usuário `intelliwallet`, senha `intelliwallet_dev` e porta `5432`. Para alterar esses valores, defina `INTELLI_DB_NAME`, `INTELLI_DB_USER`, `INTELLI_DB_PASSWORD` e `INTELLI_DB_PORT` em um arquivo `.env` local (ignorado pelo Git) e use os mesmos valores no ambiente da aplicação. A senha padrão serve apenas para desenvolvimento. O Docker Compose é iniciado manualmente para que os comandos Maven não dependam do daemon Docker.
    ```bash
    docker compose up -d
+   docker compose ps
    ```
 
 3. **Compilar e rodar a aplicação:**
@@ -53,9 +54,23 @@ Aplicação web de carteira inteligente e controle financeiro, desenvolvida para
 4. **Acessar a aplicação:**
    - Abra o navegador em: [http://localhost:8080](http://localhost:8080)
 
+O arquivo `src/main/resources/data.sql` insere as 22 categorias predefinidas. No perfil `dev` (padrão local), `data-dev.sql` adiciona o administrador `admin` e o correntista `teste`, com duas contas e transações de exemplo. As senhas de exemplo são `admin_dev_123` e `teste_dev_123`; os valores gravados são hashes BCrypt. Use outro perfil e outro banco fora do desenvolvimento para não carregar os dados de demonstração. Os scripts podem ser executados novamente sem duplicar registros.
+
+As telas usam Tailwind CSS compilado em `src/main/resources/static/css/app.css`. O CSS gerado acompanha o repositório. Ao alterar classes nos templates, execute `npm install` e `npm run build:css` para atualizá-lo.
+
+Na Etapa I, o acesso é simulado pela sessão do navegador, sem login e senha:
+
+- `/correntista`: permite escolher um correntista cadastrado.
+- `/correntista/{id}`: seleciona esse correntista na sessão e redireciona para `/contas`.
+- `/contas`: mostra somente as contas do correntista selecionado. Em “Nova conta”, ele pode cadastrar uma conta corrente ou um cartão; o dia de fechamento (1 a 31) é obrigatório para cartão.
+- `/admin`: seleciona a visão de administrador e redireciona para a gestão de correntistas.
+- “Sair da visão”: encerra a sessão e retorna ao início.
+
+As visões são exclusivas: entrar como administrador remove o correntista selecionado e vice-versa. As operações de contas, transações e comentários usam o dono da sessão; a gestão de correntistas exige a visão administrativa. Qualquer pessoa pode escolher essas visões nesta demonstração: elas não substituem a autenticação e autorização da Etapa II. O UC01 continua sendo o cadastro público do correntista em `/cadastro`; o cadastro de conta corrente/cartão foi adicionado para a demonstração da Etapa I.
+
 ---
 
-## 🌿 Convenção de Branches
+## Convenção de Branches
 
 Adotamos um modelo baseado em **Gitflow Simplificado**, separando o código estável, o código em desenvolvimento e as branches de trabalho individuais.
 
@@ -89,7 +104,7 @@ Toda nova implementação ou correção deve ser criada em uma branch separada e
 
 ---
 
-## 📝 Convenção de Commits
+## Convenção de Commits
 
 Seguimos a especificação do **[Conventional Commits](https://www.conventionalcommits.org/)**. Os commits devem ser informativos, concisos e padronizados.
 
@@ -127,7 +142,7 @@ test(usuario): criar testes de integracao para login
 
 ---
 
-## 🔀 Regras de Pull Request (PR)
+## Regras de Pull Request (PR)
 
 Para manter a qualidade e rastreabilidade do código, nenhuma alteração deve ser enviada diretamente para `main` ou `develop` sem Pull Request.
 
